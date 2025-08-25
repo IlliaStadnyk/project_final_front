@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, InputGroup, FormControl } from "react-bootstrap";
 
-const ProductCounter = ({ quantity, setQuantity }) => {
+function ProductCounter ({ quantity, setQuantity }) {
     const handleDecrease = () => {
         if (quantity > 1) setQuantity(quantity - 1);
     };

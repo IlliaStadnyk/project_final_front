@@ -7,7 +7,7 @@ import {useDispatch} from "react-redux";
 import {removeFromCartRedux, updateOrderDescription, updateQuantity} from "../../../store/CartRedux";
 import {IMGS_URL} from "../../../config";
 
-const CartProductCard = ({productId, id, imageUrl, title, price, count, orderDescription: initialDescription }) => {
+function CartProductCard ({productId, id, imageUrl, title, price, count, orderDescription: initialDescription }) {
     const [description, setDescription] = useState(initialDescription || "");
     const [debouncedDescription, setDebouncedDescription] = useState(description);
     const [quantity, setQuantity] = useState(count);
@@ -50,7 +50,7 @@ const CartProductCard = ({productId, id, imageUrl, title, price, count, orderDes
                             alt={title}
                             fluid
                             rounded
-                            style={{ objectFit: "cover", width: "100%", height: "200px" }}
+                            style={{ objectFit: "contain", width: "100%", height: "200px" }}
                         />
                     </Col>
 
@@ -58,7 +58,7 @@ const CartProductCard = ({productId, id, imageUrl, title, price, count, orderDes
                         <div className="mb-2">
                             <strong>{title}</strong>
                         </div>
-                        <div className="mb-2 text-muted">${price}</div>
+                        <div className="mb-2 text-muted">{price} zł</div>
                         <Form.Control
                             type="text"
                             placeholder="Optional description..."

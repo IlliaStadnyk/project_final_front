@@ -3,7 +3,7 @@ import CartProductCard from "../../features/CartProductCard/CartProductCard";
 import {getProductById} from "../../../store/ProductsRedux";
 import {Link, useNavigate} from "react-router-dom";
 import {useEffect, useState} from "react";
-import {Button} from "react-bootstrap";
+import {Alert, Button} from "react-bootstrap";
 
 function CartPage() {
 
@@ -30,9 +30,15 @@ function CartPage() {
             })}
             <div className="d-flex justify-content-center">
                 {cartProducts.length === 0 ? (
-                    <Button variant="primary" as={Link} to={`/`}>
-                        GO CHOOSE
-                    </Button>
+                    <div className="d-flex justify-content-center align-items-center flex-column">
+                        <Alert variant="info" className="mt-2">
+                            <Alert.Heading>No added product(s)</Alert.Heading>
+                            <p>You have to add product(s) to your cart! :)</p>
+                        </Alert>
+                        <Button variant="primary" as={Link} to={`/`}>
+                            Add products
+                        </Button>
+                    </div>
                 ) : (
                     <Button variant="primary" as={Link} to={`/order`}>
                         Make order

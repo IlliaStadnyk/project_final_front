@@ -1,16 +1,17 @@
-import { Container } from 'reactstrap';
+import {Container} from 'reactstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import {useEffect, useState} from 'react';
-import { fetchProducts } from '../../../store/ProductsRedux';
 import ProductCard from '../../features/ProductCard/ProductCard';
-import { Button } from 'react-bootstrap';
 import ControlledCarousel from "../../features/Carousel/Carousel";
+import Pagination from "../../features/Pagination/Pagination";
+import styles from "./HomePage.module.scss";
+import SearchForm from "../../features/SearchForm/SearchForm";
+import {getProducts} from "../../../store/ProductsRedux";
 
-const HomePage = () => {
-  const products = useSelector((state) => state.products);
+function HomePage () {
+  const products = useSelector(getProducts);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
-
   const indexOfLast = currentPage * itemsPerPage;
   const indexOfFirst = indexOfLast - itemsPerPage;
   const currentProducts = products.slice(indexOfFirst, indexOfLast);
@@ -21,43 +22,21 @@ const HomePage = () => {
     <div>
       <Container>
         <ControlledCarousel />
+        <SearchForm />
         <div className='row'>
             {currentProducts.map((product, index) => (
-                <div key={index} className='col-12 col-md-4 mb-4 d-flex'>
-                    <div className="h-100 w-100">
+                <div key={index} className={`col-12 col-md-4 mb-2 d-flex ${styles.productElement}`}>
+                    <div className={`h-100 w-100`}>
                         <ProductCard product={product} />
                     </div>
                 </div>
             ))}
         </div>
 
-        <nav>
-            <ul className="pagination justify-content-center">
-                <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                    <button className="page-link" onClick={() => setCurrentPage(currentPage - 1)}>
-                        Previous
-                    </button>
-                </li>
-                {[...Array(totalPages)].map((_, i) => (
-                    <li
-                        key={i}
-                        className={`page-item ${currentPage === i + 1 ? 'active' : ''}`}
-                    >
-                        <button className="page-link" onClick={() => setCurrentPage(i + 1)}>
-                            {i + 1}
-                        </button>
-                    </li>
-                ))}
-                <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                    <button className="page-link" onClick={() => setCurrentPage(currentPage + 1)}>
-                        Next
-                    </button>
-                </li>
-            </ul>
-        </nav>
+        <Pagination currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages} />
       </Container>
     </div>
   );
-};
+}
 
 export default HomePage;

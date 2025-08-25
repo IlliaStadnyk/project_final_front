@@ -6,7 +6,6 @@ const UPDATE_QUANTITY = createActionName("UPDATE_QUANTITY");
 const UPDATE_ORDER_DESCRIPTION = createActionName("UPDATE_ORDER_DESCRIPTION");
 const CLEAR_CART = createActionName("CLEAR_CART");
 
-// Actions
 export const addToCart = (product, quantity) => ({
     type: ADD_TO_CART,
     payload: { ...product, quantity, orderDescription: "" },

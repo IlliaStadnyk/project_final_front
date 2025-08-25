@@ -3,39 +3,23 @@ import Carousel from 'react-bootstrap/Carousel';
 import {Image} from "react-bootstrap";
 import {IMGS_URL} from "../../../config";
 import styles from "./Carousel.module.scss"
+import {useSelector} from "react-redux";
+import {getCarousel} from "../../../store/CarouselRedux";
 
-function ControlledCarousel() {
+function ControlledCarousel () {
     const [index, setIndex] = useState(0);
-
+    const carouselItems = useSelector(getCarousel);
     const handleSelect = (selectedIndex) => {
         setIndex(selectedIndex);
     };
-
     return (
         <Carousel activeIndex={index} onSelect={handleSelect} className={styles.carousel}>
-            <Carousel.Item>
-                <Image src={IMGS_URL + '/image.jpg'} alt="Product Image" className="carousel-img"/>
-                <Carousel.Caption>
-                    <h3>First slide label</h3>
-                    <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
-                </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-                <Image src={IMGS_URL + '/image.jpg'} alt="Product Image" className="carousel-img"/>
-                <Carousel.Caption>
-                    <h3>Second slide label</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-                <Image src={IMGS_URL + '/image.jpg'} alt="Product Image" className="carousel-img"/>
-                <Carousel.Caption>
-                    <h3>Third slide label</h3>
-                    <p>
-                        Praesent commodo cursus magna, vel scelerisque nisl consectetur.
-                    </p>
-                </Carousel.Caption>
-            </Carousel.Item>
+            {carouselItems.map((item) => (
+                <Carousel.Item>
+                    <Image src={IMGS_URL + `/${item.name}`} alt="Product Image" className="carousel-img"/>
+                </Carousel.Item>
+            ))}
+
         </Carousel>
     );
 }

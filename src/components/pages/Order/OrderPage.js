@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 
-import { Row, Col, ListGroup, Form, Button } from 'react-bootstrap';
+import {Row, Col, ListGroup, Form, Button, Alert} from 'react-bootstrap';
 import {clearCart} from "../../../store/CartRedux";
 import {addOrder, postOrders} from "../../../store/OrderRedux";
 import {useNavigate} from "react-router-dom";
 
-function OrderPage() {
+function OrderPage () {
     const cart = useSelector(state => state.cart);
     const products = useSelector(state => state.products);
     const navigate = useNavigate();
@@ -47,18 +47,27 @@ function OrderPage() {
     return (
         <Row>
             <Col md={6}>
-                <h2>Your order</h2>
-                <ListGroup>
-                    {cart.map((item) => {
-                        const product = products.find((prod) => prod.id === item.productId);
-                        return (
-                            <ListGroup.Item key={item.productId}>
-                                {product?.title} x {item.quantity} – {product?.price * item.quantity} zł
-                            </ListGroup.Item>
-                        );
-                    })}
-                </ListGroup>
-                <h4 className="mt-3">Total: {total} zł</h4>
+                {cart.length === 0 ? (
+                    <Alert variant="warning" className="mt-2 text-center">
+                        <Alert.Heading>Warning</Alert.Heading>
+                        <p>You dont have items to buy</p>
+                    </Alert>
+                ): (
+                    <>
+                        <h2>Your order</h2>
+                        <ListGroup>
+                            {cart.map((item) => {
+                                const product = products.find((prod) => prod.id === item.productId);
+                                return (
+                                    <ListGroup.Item key={item.productId}>
+                                        {product?.title} x {item.quantity} – {product?.price * item.quantity} zł
+                                    </ListGroup.Item>
+                                );
+                            })}
+                        </ListGroup>
+                        <h4 className="mt-3">Total: {total} zł</h4>
+                    </>
+                )}
             </Col>
             <Col md={6}>
                 <h2>Client data</h2>
