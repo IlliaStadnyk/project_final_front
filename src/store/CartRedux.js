@@ -34,7 +34,6 @@ export const getCart = (state) => state.cart;
 
 
 
-// Reducer
 const cartReducer = (state = [], action) => {
     switch (action.type) {
         case ADD_TO_CART:{
